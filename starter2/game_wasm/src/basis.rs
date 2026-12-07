@@ -13,8 +13,15 @@ pub fn spans_plane(a: Vec2, b: Vec2) -> bool {
 }
 
 /// Koordinat target dalam basis terurut (a, b).
-pub fn coordinates_in_basis(_a: Vec2, _b: Vec2, _target: Vec2) -> Option<Vec2> {
-    todo!("Kembalikan None jika kolom dependen, atau selesaikan Bc = target")
+pub fn coordinates_in_basis(a: Vec2, b: Vec2, target: Vec2) -> Option<Vec2> {
+    let det = determinant(a, b);
+    if det.abs() <= EPSILON {
+        return None;
+    }
+    // Aturan Cramer untuk Bc = target.
+    let c1 = determinant(target, b) / det;
+    let c2 = determinant(a, target) / det;
+    Some(Vec2::new(c1, c2))
 }
 
 #[cfg(test)]
