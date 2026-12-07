@@ -1,4 +1,6 @@
 use crate::linalg::Vec2;
+/// Ambang untuk menganggap determinan sama dengan nol.
+const EPSILON: f32 = 1e-6;
 
 /// Matriks 2×2 dengan vektor a dan b sebagai kolom.
 pub fn determinant(a: Vec2, b: Vec2) -> f32 {
