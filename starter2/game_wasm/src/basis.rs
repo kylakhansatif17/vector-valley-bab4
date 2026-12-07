@@ -63,3 +63,40 @@ mod tests {
         );
     }
 }
+
+#[cfg(test)]
+mod tests_anin {
+    use super::*;
+
+    fn dekat(a: f32, b: f32) -> bool {
+        (a - b).abs() < 1e-5
+    }
+
+    #[test]
+    fn determinan_basis_standar_dan_tanda_negatif() {
+        let e1 = Vec2::new(1.0, 0.0);
+        let e2 = Vec2::new(0.0, 1.0);
+        assert_eq!(determinant(e1, e2), 1.0);
+        assert_eq!(determinant(e2, e1), -1.0);
+    }
+
+    #[test]
+    fn koordinat_pecahan_dan_target_nol() {
+        let a = Vec2::new(3.0, 0.0);
+        let b = Vec2::new(0.0, 3.0);
+        let c = coordinates_in_basis(a, b, Vec2::new(1.0, 2.0)).unwrap();
+        assert!(dekat(c.x, 1.0 / 3.0) && dekat(c.y, 2.0 / 3.0));
+        assert_eq!(
+            coordinates_in_basis(a, b, Vec2::new(0.0, 0.0)),
+            Some(Vec2::new(0.0, 0.0))
+        );
+    }
+
+    #[test]
+    fn batas_ambang_spans_plane_di_sekitar_1e_minus_6() {
+        let a = Vec2::new(1.0, 0.0);
+        assert!(!spans_plane(a, Vec2::new(0.0, 5e-7)));
+        assert!(!spans_plane(a, Vec2::new(0.0, 1e-6)));
+        assert!(spans_plane(a, Vec2::new(0.0, 2e-6)));
+    }
+}
