@@ -63,3 +63,20 @@ mod tests {
         );
     }
 }
+
+#[cfg(test)]
+mod tests_anin {
+    use super::*;
+
+    fn dekat(a: f32, b: f32) -> bool {
+        (a - b).abs() < 1e-5
+    }
+
+    #[test]
+    fn determinan_basis_standar_dan_tanda_negatif() {
+        let e1 = Vec2::new(1.0, 0.0);
+        let e2 = Vec2::new(0.0, 1.0);
+        assert_eq!(determinant(e1, e2), 1.0);
+        assert_eq!(determinant(e2, e1), -1.0);
+    }
+}
