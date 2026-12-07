@@ -91,4 +91,12 @@ mod tests_anin {
             Some(Vec2::new(0.0, 0.0))
         );
     }
+
+    #[test]
+    fn batas_ambang_spans_plane_di_sekitar_1e_minus_6() {
+        let a = Vec2::new(1.0, 0.0);
+        assert!(!spans_plane(a, Vec2::new(0.0, 5e-7)));
+        assert!(!spans_plane(a, Vec2::new(0.0, 1e-6)));
+        assert!(spans_plane(a, Vec2::new(0.0, 2e-6)));
+    }
 }
