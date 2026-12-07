@@ -79,4 +79,16 @@ mod tests_anin {
         assert_eq!(determinant(e1, e2), 1.0);
         assert_eq!(determinant(e2, e1), -1.0);
     }
+
+    #[test]
+    fn koordinat_pecahan_dan_target_nol() {
+        let a = Vec2::new(3.0, 0.0);
+        let b = Vec2::new(0.0, 3.0);
+        let c = coordinates_in_basis(a, b, Vec2::new(1.0, 2.0)).unwrap();
+        assert!(dekat(c.x, 1.0 / 3.0) && dekat(c.y, 2.0 / 3.0));
+        assert_eq!(
+            coordinates_in_basis(a, b, Vec2::new(0.0, 0.0)),
+            Some(Vec2::new(0.0, 0.0))
+        );
+    }
 }
